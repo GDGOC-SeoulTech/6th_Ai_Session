@@ -12,14 +12,14 @@ RAG는 이름 그대로, 답하기 전에 관련 자료를 먼저 찾아서(**Re
 
 ```mermaid
 flowchart LR
-    subgraph 준비 단계
-    A[문서 불러오기<br/>Load] --> B[나누기<br/>Split] --> C[임베딩<br/>Embedding] --> D[(벡터 DB 저장<br/>Vector Store)]
+    subgraph prep["준비 단계"]
+        A["문서 불러오기<br/>Load"] --> B["나누기<br/>Split"] --> C["임베딩<br/>Embedding"] --> D[("벡터 DB 저장<br/>Vector Store")]
     end
-    subgraph 실행 단계
-    Q[질문] --> E[질문 임베딩] --> F[검색<br/>Retrieval]
+    subgraph run["실행 단계"]
+        Q["질문"] --> E["질문 임베딩"] --> F["검색<br/>Retrieval"]
+        F --> G["프롬프트 구성<br/>질문 + context"] --> H["답변 생성<br/>Generation"]
+    end
     D --> F
-    F --> G[프롬프트 구성<br/>질문 + context] --> H[답변 생성<br/>Generation]
-    end
 ```
 
 RAG는 크게 준비 단계와 실행 단계로 나뉜다.
